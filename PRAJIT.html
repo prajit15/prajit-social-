@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life in the Desert Regions - S.S. PRAJIT (VII-D)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sahara-primary: #d97706;
+            --sahara-accent: #f59e0b;
+            --sahara-light: #fffbeb;
+            --ladakh-primary: #0284c7;
+            --ladakh-accent: #38bdf8;
+            --ladakh-light: #f0f9ff;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --card-border: #e2e8f0;
+            --bg-page: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            line-height: 1.65;
+            padding: 30px 16px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* Student Presentation Header */
+        header {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d97706, #0284c7);
+        }
+
+        .badge-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .student-pill {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .class-pill {
+            background: #0284c7;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Case Study Cards */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 26px;
+            box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-sahara {
+            background: linear-gradient(135deg, #d97706, #b45309);
+        }
+
+        .header-ladakh {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .section-block {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .section-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-sahara {
+            color: #b45309;
+        }
+
+        .title-ladakh {
+            color: #0369a1;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-body);
+            margin-bottom: 10px;
+            line-height: 1.65;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlight chips */
+        .facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .chip-sahara {
+            background: var(--sahara-light);
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .chip-ladakh {
+            background: var(--ladakh-light);
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Comparison Table */
+        .table-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        .table-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        /* Footer with Compact Logo */
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 24px 0 10px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .footer-logo {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #0284c7;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-text strong {
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header Section -->
+    <header>
+        <div class="badge-row">
+            <span class="student-pill">👤 S.S. PRAJIT</span>
+            <span class="class-pill">CLASS VII-D</span>
+        </div>
+        <h1>LIFE IN THE DESERT REGIONS</h1>
+        <p>A Comparative Social Science Case Study &bull; Hot &amp; Cold Deserts</p>
+    </header>
+
+    <!-- CASE STUDY 1: SAHARA -->
+    <section class="card">
+        <div class="card-header header-sahara">
+            <span>☀️</span> CASE STUDY — THE SAHARA DESERT
+        </div>
+        <div class="card-body">
+            <div class="section-block">
+                <div class="section-title title-sahara">📍 Location &amp; Extent</div>
+                <p>Located in the northern half of Africa, the Sahara extends from the Atlantic Coast in the west to the Red Sea in the east. In the south, the desert merges into the tall savanna grasslands.</p>
+                <p>The Tropic of Cancer passes through the middle of the desert. The total area of the Sahara is 8.54 million sq. km. The Sahara has large stretches of sandy, rocky patches interspersed with high plateaus and depressions. Lake Chad is the largest freshwater lake situated in the south-central part of this desert. Rivers Nile and Niger are the two important rivers that flow in eastern and western parts of the Sahara, respectively.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title title-sahara">🌡️ Climate</div>
+                <div class="facts">
+                    <span class="chip chip-sahara">Day: Above 50°C</span>
+                    <span class="chip chip-sahara">Night: Below 0°C</span>
+                    <span class="chip chip-sahara">Rainfall: Under 25 cm</span>
+                </div>
+                <p>The Sahara, like other hot deserts, has extreme climatic conditions. Day temperatures reach beyond 50°C while night temperatures can fall below freezing point. The average rainfall is below 25 cm.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title title-sahara">🌵 Flora and Fauna</div>
+                <p>The vegetation consists of scattered cacti, stunted trees, and thorny bushes. Oases are the only spots where water is available and therefore, date palms, vegetables, and wheat are cultivated. Along the river Nile in Egypt, fine quality cotton and rice are grown.</p>
+                <p>The <strong>camel</strong> is the main beast of burden and is called the 'ship of the desert'. Other animals found here are jackals, hyenas, foxes, snakes, and lizards.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title title-sahara">👥 People &amp; Economy</div>
+                <p>Due to lack of water and grazing grounds, people are forced to move from place to place as nomads. Two prominent nomadic tribal groups of the Sahara Desert are the <strong>Tuaregs</strong> and the <strong>Bedouins</strong>. Settled tribes near the oases trade their agricultural produce as well as handicrafts like rugs and articles made from the palm tree with other nomads.</p>
+                <p>With the discovery of oil, countries like Egypt, Libya, and Algeria have become rich and enjoy modern facilities and high standard of living. The avenues for employment of tribal people have also increased manifold.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDY 2: LADAKH -->
+    <section class="card">
+        <div class="card-header header-ladakh">
+            <span>❄️</span> CASE STUDY — LADAKH
+        </div>
+        <div class="card-body">
+            <div class="section-block">
+                <div class="section-title title-ladakh">📍 Location &amp; Physical Features</div>
+                <p>Ladakh is the northernmost part of India. It is enclosed between the Karakoram and the Zaskar ranges of the Greater Himalayas.</p>
+                <p>The world's second highest peak, Mt. Godwin Austen (Mt. K2), 8,611 m, is located in the Karakoram Range. Among the many large glaciers, the famous Siachen Glacier is situated here. Leh, situated on river Indus, is the main commercial centre of Ladakh. Ladakh became a union territory on 31 October 2019.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title title-ladakh">❄️ Climate</div>
+                <div class="facts">
+                    <span class="chip chip-ladakh">Winter: -30°C to -40°C</span>
+                    <span class="chip chip-ladakh">Summer: Short &amp; cool</span>
+                    <span class="chip chip-ladakh">Rainfall: Under 10 cm</span>
+                </div>
+                <p>Ladakh is a cold desert. Being in the rain shadow of the high ranges it receives less than 10 cm of rainfall annually. Temperatures drop very low during winter (-30°C to -40°C) while summer is short and cold.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title title-ladakh">🏔️ Flora and Fauna</div>
+                <p>Patches of grasses and shrubs provide limited pastures for the animals. In summer, when the temperature is just above zero degrees, apples, apricots, and walnuts bloom in the valleys. Willow and poplar trees also flourish extensively.</p>
+                <p>The common animals are yaks, goats, and sheep. These animals provide milk, meat, butter, cheese, and leather and hair for clothing. The <strong>yak</strong> is the most important beast of burden in this region.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-title title-ladakh">👥 People &amp; Culture</div>
+                <p>The major part of the population here is Buddhist. The entire region is dotted with monasteries and gompas. Potatoes, rice, and yak meat are the staple diet of the people.</p>
+                <p>Women do most of the domestic as well as outdoor work. Men undertake herding sheep and cattle. A major occupation is the weaving of <strong>pashmina shawls</strong> from the wool of the chiru antelope (an endangered species). Rugs and carpets from sheep and yak hair form popular trade products. Ladakh is a popular tourist destination today, and Leh is well connected with roads and airways.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Comparison Table -->
+    <section class="table-card">
+        <h3>Quick Comparative Overview</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect</th>
+                    <th>The Sahara Desert</th>
+                    <th>Ladakh</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Desert Type</strong></td>
+                    <td>Hot Tropical Desert</td>
+                    <td>Cold High-Altitude Desert</td>
+                </tr>
+                <tr>
+                    <td><strong>Annual Rainfall</strong></td>
+                    <td>Less than 25 cm</td>
+                    <td>Less than 10 cm</td>
+                </tr>
+                <tr>
+                    <td><strong>Key Beast of Burden</strong></td>
+                    <td>Camel ('Ship of the Desert')</td>
+                    <td>Yak</td>
+                </tr>
+                <tr>
+                    <td><strong>Major Products &amp; Trade</strong></td>
+                    <td>Dates, Nile cotton, petroleum &amp; oil</td>
+                    <td>Pashmina shawls, wool carpets, apricots</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Footer with Small Logo -->
+    <footer>
+        <img src="1761410005401.jpg" alt="Prajit Computer Institute Logo" class="footer-logo">
+        <div class="footer-text">
+            Project Prepared by <strong>S.S. PRAJIT</strong> &bull; <strong>CLASS VII-D</strong><br>
+            Subject: Social Science Case Study
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
